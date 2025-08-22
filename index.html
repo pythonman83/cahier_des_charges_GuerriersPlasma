@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cahier des charges complet pour le jeu 'Guerriers Plasma' développé en Python avec Pygame. Apprenez à créer un jeu de combat futuriste avec effets visuels et audio.">
+    <meta name="keywords" content="Python, Pygame, jeu vidéo, cahier des charges, développement de jeux, combat futuriste">
+    <meta name="author" content="Guerriers Plasma Team">
+    <link rel="icon" href="images/icone.png" type="image/png">
+    
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <title> Guerriers Plasma - Cahier des charges complet 🔥</title>
+    
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<!-- <body data-bs-spy="scroll" data-bs-target="#scrollspy-nav"> -->
+<body data-bs-spy="scroll" data-bs-target="#gp-navbar" data-bs-offset="76">
+
+
+
+<!-- Barre de navigation dans la page époustouflante -->
+<!-- NAVBAR CYBER FIXE -->
+<nav id="gp-navbar" class="navbar navbar-expand-lg navbar-cyber fixed-top" aria-label="Navigation principale">
+  <div class="container-fluid">
+    <!-- Logo / Titre -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#introduction">
+      <i class="fas fa-bolt"></i>
+      <span>Guerriers&nbsp;Plasma</span>
+    </a>
+
+    <!-- Bouton burger -->
+    <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#gpNavbarContent" aria-controls="gpNavbarContent" aria-expanded="false" aria-label="Basculer la navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Liens -->
+    <div class="collapse navbar-collapse" id="gpNavbarContent">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#introduction"><i class="fas fa-house"></i> Intro</a></li>
+        <li class="nav-item"><a class="nav-link" href="#prerequis"><i class="fas fa-download"></i> Prérequis</a></li>
+        <li class="nav-item"><a class="nav-link" href="#architecture"><i class="fas fa-sitemap"></i> Architecture</a></li>
+        <li class="nav-item"><a class="nav-link" href="#etapes"><i class="fas fa-route"></i> Étapes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#visuels"><i class="fas fa-images"></i> Visuels</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fonctionnalites"><i class="fas fa-star"></i> Fonctionnalités</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ressources"><i class="fas fa-download"></i> Ressources</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Barre de navigation dans la page époustouflante -->
+
+    <!-- Arrière-plan cyber -->
+    <div class="cyber-bg"></div>
+    <div class="grid-overlay"></div>
+    
+    <!-- Éléments flottants -->
+    <div class="floating-elements">
+        <i class="fas fa-bolt floating-element" style="top: 10%; left: 90%; color: var(--energy-yellow); font-size: 2rem; animation-delay: 0s;"></i>
+        <i class="fas fa-atom floating-element" style="top: 80%; left: 10%; color: var(--neon-green); font-size: 1.5rem; animation-delay: 2s;"></i>
+        <i class="fas fa-rocket floating-element" style="top: 30%; left: 80%; color: var(--neon-pink); font-size: 1.8rem; animation-delay: 4s;"></i>
+        <i class="fas fa-cog floating-element" style="top: 60%; left: 5%; color: var(--electric-blue); font-size: 2.2rem; animation-delay: 6s;"></i>
+    </div>
+
+    <!-- Navigation fixe -->
+    <!-- <nav class="scrollspy-nav" id="scrollspy-nav">
+        <ul class="nav nav-pills flex-column">
+            <li class="nav-item"><a class="nav-link" href="#introduction">Intro</a></li>
+            <li class="nav-item"><a class="nav-link" href="#prerequis">Prérequis</a></li>
+            <li class="nav-item"><a class="nav-link" href="#architecture">Architecture</a></li>
+            <li class="nav-item"><a class="nav-link" href="#etapes">Étapes</a></li>
+            <li class="nav-item"><a class="nav-link" href="#visuels">Visuels</a></li>
+            <li class="nav-item"><a class="nav-link" href="#fonctionnalites">Fonctionnalités</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ressources">Ressources</a></li>
+        </ul>
+    </nav> -->
+
+    <div class="container-fluid">
+        <!-- Hero Section -->
+        <section class="hero-section" id="introduction">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="cyber-title">🔥 GUERRIERS PLASMA 🔥</h1>
+                    <h2 class="text-center" style="color: var(--energy-yellow); font-family: 'Orbitron', sans-serif; font-size: 2rem; margin-bottom: 2rem;">
+                        <i class="fas fa-gamepad"></i> CHOC QUANTIQUE - CAHIER DES CHARGES
+                    </h2>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <p class="lead text-center" style="font-size: 1.3rem; line-height: 1.8;">
+                                Apprenez à créer un jeu de combat futuriste époustouflant avec <strong>Python 3.7.8</strong> et <strong>Pygame</strong>. <br>
+                                Ce guide complet vous accompagne en partant de zéro jusqu'à un jeu fonctionnel avec effets visuels, sons, et combats dynamiques !
+                            </p>
+                            <div class="text-center mt-4">
+                                <span class="tech-badge"><i class="fab fa-python"></i> Python 3.7.8</span>
+                                <span class="tech-badge"><i class="fas fa-gamepad"></i> Pygame</span>
+                                <span class="tech-badge"><i class="fas fa-code"></i> + de 2000 lignes</span>
+                                <span class="tech-badge"><i class="fas fa-star"></i> Niveau Débutant</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prérequis -->
+        <section class="section-card" id="prerequis">
+            <h2 class="section-title">
+                <span class="step-number">1</span>
+                <i class="fas fa-download"></i> Prérequis & installation
+            </h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-blue); margin-bottom: 1rem;">
+                        <i class="fas fa-tools"></i> Outils nécessaires
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><i class="fab fa-python"></i> <strong>Python 3.7.8</strong> (ou version compatible)</li>
+                        <li><i class="fas fa-gamepad"></i> <strong>Pygame 2.0 +</strong> pour les graphismes</li>
+                        <li><i class="fas fa-code"></i> <strong>IDE recommandé :</strong> VS Code, PyCharm ou IDLE</li>
+                        <li><i class="fas fa-terminal"></i> <strong>Terminal/Invite de commandes</strong></li>
+                        <li><i class="fas fa-folder"></i> <strong>Dossier projet</strong> bien organisé</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-pink); margin-bottom: 1rem;">
+                        <i class="fas fa-terminal"></i> Installation
+                    </h4>
+                    
+                    <div class="code-block">
+<pre># Installation de Python (si pas déjà fait)
+# Télécharger depuis python.org
+
+# Installation de Pygame
+pip install pygame
+
+# Vérification de l'installation
+python -c "import pygame; print(pygame.version.ver)"
+
+# Création du dossier projet
+mkdir guerriers_plasma
+cd guerriers_plasma</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h4 style="color: var(--energy-yellow);">
+                    <i class="fas fa-brain"></i> Connaissances requises (Niveau débutant)
+                </h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fab fa-python" style="font-size: 2rem; color: var(--neon-green);"></i>
+                            <h5>Les bases de Python</h5>
+                            <p>Variables, fonctions, classes, boucles</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fas fa-shapes" style="font-size: 2rem; color: var(--neon-blue);"></i>
+                            <h5>Mathématiques</h5>
+                            <p>Coordonnées, trigonométrie de base</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fas fa-gamepad" style="font-size: 2rem; color: var(--neon-pink);"></i>
+                            <h5>Logique de jeu</h5>
+                            <p>Boucle de jeu, événements, collisions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section class="section-card" id="architecture">
+            <h2 class="section-title">
+                <span class="step-number">2</span>
+                <i class="fas fa-sitemap"></i> Architecture du projet
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <h4 style="color: var(--cyber-orange); margin-bottom: 1rem;">
+                        <i class="fas fa-folder-tree"></i> Structure du dossier 
+                    </h4>
+                    <div class="code-block">
+<pre>guerriers_plasma/
+├── guerrier-plasma.py           # Fichier principal du jeu
+│   
+├── icone.png                    # Icône de l'application
+├── bg_arena.jpg                 # Arrière-plan de l'arène
+├── bg_countdown.jpg             # Fond du compte à rebours
+├── flame.png                    # Effet de flamme
+├── fighter_cyber_ninja.png      # Sprite Cyber Ninja
+├── fighter_plasma_warrior.png   # Sprite Plasma Warrior
+├── fighter_quantum_mage.png     # Sprite Quantum Mage
+├── Cyber_Fighter_Commandes.png  # Aide des commandes
+│   
+├── music_fond3.mp3              # Musique de fond
+└── README.md                    # Documentation</pre>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h4 style="color: var(--plasma-green);">
+                        <i class="fas fa-cogs"></i> Modules principaux
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>SoundBank</strong> - Système audio</li>
+                        <li><strong>AdvancedFighter</strong> - Logique des combattants</li>
+                        <li><strong>AdvancedGame</strong> - Moteur principal</li>
+                        <li><strong>SpecialEffect</strong> - Effets visuels</li>
+                        <li><strong>ComboSystem</strong> - Système de combos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 style="color: var(--electric-blue);">
+                    <i class="fas fa-layer-group"></i> Diagramme d'architecture
+                </h4>
+                <div class="screenshot-placeholder">
+                    <i class="fas fa-project-diagram"></i>
+                    <h5>Architecture modulaire</h5>
+                    <p>Système de classes interconnectées pour une maintenance facile</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Étapes de Développement -->
+        <section class="section-card" id="etapes">
+            <h2 class="section-title">
+                <span class="step-number">3</span>
+                <i class="fas fa-route"></i> Étapes de développement
+            </h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4 style="color: var(--neon-green);">Étape 1 : Configuration de base</h4>
+                    <div class="code-block">
+<pre># Initialisation de Pygame et fenêtre de base
+import pygame
+import math
+import random
+
+pygame.init()
+screen = pygame.display.set_mode((1550, 800))
+pygame.display.set_caption("Guerriers Plasma")
+clock = pygame.time.Clock()</pre>
+                    </div>
+                    <p><strong>Objectif :</strong> Créer une fenêtre de jeu fonctionnelle avec boucle principale.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 style="color: var(--neon-blue);">Étape 2 : Système audio</h4>
+                    <div class="code-block">
+<pre># Classe pour gérer les sons procéduraux
+class SoundBank:
+    def __init__(self):
+        pygame.mixer.init(frequency=22050, size=-16, channels=1)
+        self.sounds = {}
+        self.generate_sounds()
+    
+    def tone(self, freq=440, ms=120, vol=0.4):
+        # Génération de tonalités synthétiques</pre>
+                    </div>
+                    <p><strong>Objectif :</strong> Créer un système audio sans fichiers externes, uniquement par synthèse.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 style="color: var(--neon-pink);">Étape 3 : Classe Fighter</h4>
+                    <div class="code-block">
+<pre># Combattant avec physique avancée
+class AdvancedFighter:
+    def __init__(self, x, y, fighter_type, controls):
+        self.x, self.y = x, y
+        self.health = 120
+        self.energy = 100
+        self.velocity_x, self.velocity_y = 0, 0
+        self.fighter_type = fighter_type
+        
+    def update(self, keys, target):
+        # Gestion des mouvements et physique</pre>
+                    </div>
+                    <p><strong>Objectif :</strong> Système de combattant avec physique, animations et capacités spéciales.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 style="color: var(--cyber-orange);">Étape 4 : Système de combat</h4>
+                    <div class="code-block">
+<pre># Attaques et combos
+def attack(self, target):
+    if self.attack_cooldown == 0:
+        damage = self.get_base_damage()
+        target.take_damage(damage)
+        self.combo_system.add_hit()
+        
+def special_attack(self, target):
+    if self.energy >= 40:
+        self.execute_special_attack(target)</pre>
+                    </div>
+                    <p><strong>Objectif :</strong> Système de combat avec attaques normales, spéciales et ultimes.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 style="color: var(--energy-yellow);">Étape 5 : Effets visuels</h4>
+                    <div class="code-block">
+<pre># Particules et effets spéciaux
+class AdvancedParticle:
+    def __init__(self, x, y, color, velocity, life, particle_type):
+        self.x, self.y = x, y
+        self.color = color
+        self.life = life
+        
+    def update(self):
+        # Animation des particules</pre>
+                    </div>
+                    <p><strong>Objectif :</strong> Système de particules pour les effets visuels immersifs.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 style="color: var(--laser-red);">Étape 6 : Interface et menus</h4>
+                    <div class="code-block">
+<pre># Système de menus et HUD
+class AdvancedGame:
+    def draw_menu(self):
+        # Menu principal avec effets néon
+        
+    def draw_character_select(self):
+        # Sélection des personnages
+        
+    def draw_advanced_hud(self):
+        # Interface de jeu avec barres de vie/énergie</pre>
+                    </div>
+                    <p><strong>Objectif :</strong> Interface utilisateur complète avec menus, sélection et HUD de combat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visuels Attendus -->
+        <section class="section-card" id="visuels">
+            <h2 class="section-title">
+                <span class="step-number">4</span>
+                <i class="fas fa-images"></i> Visuels attendus du jeu
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-green);">
+                        <i class="fas fa-home"></i> Menu principal
+                    </h4>
+                    <div class="screenshot-container">
+                        <div class="screenshot-placeholder">
+                            <i class="fas fa-play-circle"></i>
+                            <h5>Menu principal cyber</h5>
+                            <p>Titre néon animé "GUERRIERS PLASMA"<br>
+                            Options de jeu avec effets lumineux<br>
+                            Arrière-plan avec grille futuriste</p>
+                            <small style="color: var(--energy-yellow);">
+                                ✨ Effets : Animations néon, particules flottantes, dégradés cyber
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-blue);">
+                        <i class="fas fa-user-friends"></i> Sélection des personnages
+                    </h4>
+                    <div class="screenshot-container">
+                        <div class="screenshot-placeholder">
+                            <i class="fas fa-users"></i>
+                            <h5>Choix des combattants</h5>
+                            <p>3 personnages : Cyber Ninja, Plasma Warrior, Quantum Mage<br>
+                            Sprites prévisualisés avec bordures lumineuses<br>
+                            Confirmation tour à tour pour J1 et J2</p>
+                            <small style="color: var(--energy-yellow);">
+                                🎮 Contrôles : Touches 1-2-3 pour J1, 7-8-9 pour J2
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h4 style="color: var(--neon-pink);">
+                        <i class="fas fa-fist-raised"></i> Écran de combat principal
+                    </h4>
+                    <div class="screenshot-container">
+                        <div class="screenshot-placeholder" style="height: 400px;">
+                            <i class="fas fa-bomb"></i>
+                            <h5>Arène de combat quantique</h5>
+                            <div class="row w-100 text-center">
+                                <div class="col-4">
+                                    <strong style="color: var(--neon-blue);">HUD Joueur 1</strong><br>
+                                    <small>Barre de vie (verte→rouge)<br>
+                                    Barre d'énergie (bleue)<br>
+                                    Barre de bouclier<br>
+                                    Indicateur de combo</small>
+                                </div>
+                                <div class="col-4">
+                                    <strong style="color: var(--energy-yellow);">Zone combat</strong><br>
+                                    <small>Arrière-plan futuriste<br>
+                                    Grille perspective<br>
+                                    Sprites combattants<br>
+                                    Effets particules temps réel</small>
+                                </div>
+                                <div class="col-4">
+                                    <strong style="color: var(--neon-pink);">HUD Joueur 2</strong><br>
+                                    <small>Miroir du J1<br>
+                                    Score des manches<br>
+                                    Timer de cooldowns<br>
+                                    "PLEINE PUISSANCE : PRÊTE"</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-4">
+                    <h4 style="color: var(--cyber-orange);">
+                        <i class="fas fa-magic"></i> Effets spéciaux
+                    </h4>
+                    <div class="screenshot-container">
+                        <div class="screenshot-placeholder">
+                            <i class="fas fa-sparkles"></i>
+                            <h5>Particules & éclairs</h5>
+                            <p>Explosion au contact<br>
+                            Traînées lors des dash<br>
+                            Particules magiques<br>
+                            Ondres de choc</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h4 style="color: var(--plasma-green);">
+                        <i class="fas fa-crown"></i> Écran de victoire
+                    </h4>
+                    <div class="screenshot-container">
+                        <div class="screenshot-placeholder">
+                            <i class="fas fa-trophy"></i>
+                            <h5>"JOUEUR X GAGNE !"</h5>
+                            <p>Annonce du vainqueur<br>
+                            Effets de célébration<br>
+                            Retour au menu<br>
+                            Score final affiché</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h4 style="color: var(--electric-blue);">
+                        <i class="fas fa-question-circle"></i> Aide intégrée
+                    </h4>
+                    <div class="screenshot-container">
+                        <div class="screenshot-placeholder">
+                            <i class="fas fa-keyboard"></i>
+                            <h5>Guide des commandes</h5>
+                            <p>PNG plein écran<br>
+                            Touches de chaque joueur<br>
+                            Attaques et mouvements<br>
+                            Accessible via TAB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section class="section-card" id="fonctionnalites">
+            <h2 class="section-title">
+                <span class="step-number">5</span>
+                <i class="fas fa-star"></i> Fonctionnalités complètes
+            </h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-gamepad" style="font-size: 2.5rem; color: var(--neon-blue);"></i>
+                    <h5>Système de combat</h5>
+                    <ul class="text-start">
+                        <li>Attaques normales (F/RCtrl)</li>
+                        <li>Attaques spéciales (G/RShift)</li>
+                        <li>Attaques ultimes (H/Entrée)</li>
+                        <li>Blocage et parade (S/Bas)</li>
+                        <li>Dash/Téléportation (Q/RAltGr)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--neon-green);"></i>
+                    <h5>3 Combattants uniques</h5>
+                    <ul class="text-start">
+                        <li><strong>Cyber Ninja</strong> - Vitesse et agilité</li>
+                        <li><strong>Plasma Warrior</strong> - Puissance et résistance</li>
+                        <li><strong>Quantum Mage</strong> - Magie et téléportation</li>
+                        <li>Sprites personnalisés</li>
+                        <li>Capacités spéciales uniques</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-cogs" style="font-size: 2.5rem; color: var(--neon-pink);"></i>
+                    <h5>Physique avancée</h5>
+                    <ul class="text-start">
+                        <li>Gravité et collisions</li>
+                        <li>Saut mural (wall jump)</li>
+                        <li>Dash aérien</li>
+                        <li>Système de knockback</li>
+                        <li>Invincibilité temporaire</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-volume-up" style="font-size: 2.5rem; color: var(--cyber-orange);"></i>
+                    <h5>Audio intégré</h5>
+                    <ul class="text-start">
+                        <li>Sons procéduraux (sans fichiers)</li>
+                        <li>Effets de combat</li>
+                        <li>Bruitages de menu</li>
+                        <li>Musique de fond (MP3)</li>
+                        <li>Synthèse audio temps réel</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-sparkles" style="font-size: 2.5rem; color: var(--energy-yellow);"></i>
+                    <h5>Effets visuels</h5>
+                    <ul class="text-start">
+                        <li>Système de particules</li>
+                        <li>Effets d'explosion</li>
+                        <li>Traînées de mouvement</li>
+                        <li>Flash d'impact</li>
+                        <li>Secousse d'écran</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-trophy" style="font-size: 2.5rem; color: var(--laser-red);"></i>
+                    <h5>Système de manche</h5>
+                    <ul class="text-start">
+                        <li>Premier à 3 victoires</li>
+                        <li>Système de combo</li>
+                        <li>Multiplicateur de dégâts</li>
+                        <li>Cooldowns intelligents</li>
+                        <li>Reset automatique</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structure du Code -->
+        <section class="section-card" id="code-structure">
+            <h2 class="section-title">
+                <span class="step-number">6</span>
+                <i class="fas fa-code"></i> Structure du code détaillée
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-blue);">
+                        <i class="fas fa-layer-group"></i> Classes principales
+                    </h4>
+                    <div class="code-block">
+<pre># 1. SYSTÈME AUDIO
+class SoundBank:
+    - Génération procédurale de sons
+    - Synthèse de tonalités et bruits
+    - Gestion du volume et des effets
+
+# 2. COMBATTANTS  
+class AdvancedFighter:
+    - Physique et mouvement
+    - Système de combat
+    - Gestion des sprites
+    - Effets visuels personnels
+
+# 3. MOTEUR PRINCIPAL
+class AdvancedGame:
+    - Boucle de jeu principale
+    - Gestion des états (menu/jeu)
+    - Rendu et interface
+    - Logique des manches</pre>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-green);">
+                        <i class="fas fa-magic"></i> Classes d'effets
+                    </h4>
+                    <div class="code-block">
+<pre># EFFETS SPÉCIAUX
+class SpecialEffect:
+    - Explosions et ondes de choc
+    - Spirales et effets magiques
+    - Animation temporisée
+
+class AdvancedParticle:
+    - Particules individuelles
+    - Types : spark, energy, magic
+    - Physique et rendu
+
+class ComboSystem:
+    - Compteur de coups consécutifs
+    - Multiplicateur de dégâts
+    - Fenêtre temporelle</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 style="color: var(--cyber-orange);">
+                    <i class="fas fa-flow-chart"></i> Flux de données
+                </h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="feature-card">
+                            <strong style="color: var(--neon-blue);">INPUT</strong><br>
+                            <small>Clavier → Événements<br>
+                            Contrôles J1/J2<br>
+                            États des touches</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-card">
+                            <strong style="color: var(--neon-green);">UPDATE</strong><br>
+                            <small>Logique de jeu<br>
+                            Physique<br>
+                            Collisions</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-card">
+                            <strong style="color: var(--neon-pink);">RENDER</strong><br>
+                            <small>Sprites<br>
+                            Particules<br>
+                            Interface</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-card">
+                            <strong style="color: var(--energy-yellow);">AUDIO</strong><br>
+                            <small>Sons synthétisés<br>
+                            Musique de fond<br>
+                            Effets temps réel</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contrôles -->
+        <section class="section-card" id="controles">
+            <h2 class="section-title">
+                <span class="step-number">7</span>
+                <i class="fas fa-keyboard"></i> Système de contrôles
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-blue);">
+                        <i class="fas fa-user"></i> Joueur 1 (Gauche)
+                    </h4>
+                    <div class="code-block">
+<pre># MOUVEMENTS
+W = Saut / Saut mural
+A = Déplacement gauche  
+S = Blocage / Parade
+D = Déplacement droite
+Q = Dash / Téléportation
+
+# ATTAQUES
+F = Attaque normale
+G = Attaque spéciale (40 énergie)
+H = Attaque ultime (80 énergie)</pre>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-pink);">
+                        <i class="fas fa-user"></i> Joueur 2 (Droite)
+                    </h4>
+                    <div class="code-block">
+<pre># MOUVEMENTS
+↑ = Saut / Saut mural
+← = Déplacement gauche
+↓ = Blocage / Parade  
+→ = Déplacement droite
+Alt Gr Droit = Dash / Téléportation
+
+# ATTAQUES
+Ctrl Droit = Attaque normale
+Shift Droit = Attaque spéciale (40 énergie)
+Entrée = Attaque ultime (80 énergie)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--energy-yellow);">
+                        <i class="fas fa-cog"></i> Contrôles généraux
+                    </h4>
+                    <div class="code-block">
+<pre># NAVIGATION
+TAB = Afficher/Masquer l'aide
+ÉCHAP = Retour menu / Quitter
+ESPACE = Valider / Lancer combat
+CLIC GAUCHE = Plein écran ↔ Fenêtre
+
+# SÉLECTION DES COMBATANTS
+1, 2, 3 = Choix Joueur 1
+7, 8, 9 = Choix Joueur 2</pre>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--plasma-green);">
+                        <i class="fas fa-info-circle"></i> Mécaniques spéciales
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>Dash aérien :</strong> Une seule fois par saut</li>
+                        <li><strong>Saut mural :</strong> Rebondir sur les bords</li>
+                        <li><strong>Combo système :</strong> Enchaîner dans les 2 secondes</li>
+                        <li><strong>Régénération :</strong> Énergie et bouclier automatiques</li>
+                        <li><strong>Orientation :</strong> Auto vers l'adversaire</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ressources et Assets -->
+        <section class="section-card" id="ressources">
+            <h2 class="section-title">
+                <span class="step-number">8</span>
+                <i class="fas fa-download"></i> Ressources et assets
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <h4 style="color: var(--neon-blue);">
+                        <i class="fas fa-image"></i> Images requises
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>icone.png</strong> - Icône 64x64</li>
+                        <li><strong>bg_arena.jpg</strong> - Fond d'arène</li>
+                        <li><strong>bg_countdown.jpg</strong> - Fond compte à rebours</li>
+                        <li><strong>flame.png</strong> - Effet flamme 80x80</li>
+                        <li><strong>fighter_*.png</strong> - Sprites 70x90</li>
+                        <li><strong>Cyber_Fighter_Commandes.png</strong> - Aide</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h4 style="color: var(--neon-green);">
+                        <i class="fas fa-music"></i> Audio
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>music_fond3.mp3</strong> - Musique de fond</li>
+                        <li><strong>Sons procéduraux :</strong>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Menu (bips synthétisés)</li>
+                                <li>Combat (impacts, dash)</li>
+                                <li>Effets (explosion, combo)</li>
+                                <li>Ambiance (pas, saut)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h4 style="color: var(--neon-pink);">
+                        <i class="fas fa-palette"></i> Palette de couleurs
+                    </h4>
+                    <div class="code-block">
+<pre># COULEURS NÉON
+NEON_BLUE = (0, 255, 255)
+NEON_GREEN = (57, 255, 20)  
+NEON_PINK = (255, 20, 147)
+ELECTRIC_BLUE = (64, 224, 255)
+CYBER_ORANGE = (255, 140, 0)
+PLASMA_GREEN = (50, 205, 50)
+ENERGY_YELLOW = (255, 215, 0)
+LASER_RED = (255, 69, 0)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 style="color: var(--cyber-orange);">
+                    <i class="fas fa-tools"></i> Outils de création d'assets
+                </h4>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-paint-brush" style="font-size: 2rem; color: var(--neon-blue);"></i>
+                        <h5>Sprites</h5>
+                        <p><strong>GIMP/Photoshop</strong><br>
+                        Format PNG avec transparence<br>
+                        Taille recommandée : 70x90 pixels</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-landscape" style="font-size: 2rem; color: var(--neon-green);"></i>
+                        <h5>Backgrounds</h5>
+                        <p><strong>Canva/GIMP</strong><br>
+                        Format JPG haute résolution<br>
+                        Style cyberpunk/futuriste</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-music" style="font-size: 2rem; color: var(--neon-pink);"></i>
+                        <h5>Audio</h5>
+                        <p><strong>Audacity/FL Studio</strong><br>
+                        Format MP3 qualité moyenne<br>
+                        Boucle parfaite pour la musique</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conseils et Bonnes Pratiques -->
+        <section class="section-card" id="conseils">
+            <h2 class="section-title">
+                <span class="step-number">9</span>
+                <i class="fas fa-lightbulb"></i> Conseils et bonnes pratiques
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-green);">
+                        <i class="fas fa-check-circle"></i> Bonnes pratiques de code
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>Organisation :</strong> Une classe par fonctionnalité majeure</li>
+                        <li><strong>Nommage :</strong> Variables explicites (player1, attack_cooldown)</li>
+                        <li><strong>Constantes :</strong> Couleurs et paramètres en haut du fichier</li>
+                        <li><strong>Commentaires :</strong> Expliquer les calculs complexes</li>
+                        <li><strong>Gestion d'erreurs :</strong> try/except pour les fichiers</li>
+                        <li><strong>Performance :</strong> Limiter les opérations coûteuses dans la boucle</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-blue);">
+                        <i class="fas fa-exclamation-triangle"></i> Pièges à éviter
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>Boucle infinie :</strong> Toujours gérer pygame.QUIT</li>
+                        <li><strong>Mémoire :</strong> Nettoyer les listes de particules</li>
+                        <li><strong>Framerate :</strong> Utiliser clock.tick(60) obligatoire</li>
+                        <li><strong>Collisions :</strong> Vérifier les limites d'écran</li>
+                        <li><strong>Audio :</strong> Initialiser pygame.mixer avant utilisation</li>
+                        <li><strong>Images :</strong> Utiliser convert() pour optimiser</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 style="color: var(--energy-yellow);">
+                    <i class="fas fa-rocket"></i> Améliorations possibles
+                </h4>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-robot" style="font-size: 2rem; color: var(--neon-blue);"></i>
+                        <h5>Intelligence Artificielle</h5>
+                        <p>Ajouter un mode solo contre IA<br>
+                        Différents niveaux de difficulté<br>
+                        Comportements adaptatifs</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-network-wired" style="font-size: 2rem; color: var(--neon-green);"></i>
+                        <h5>Multijoueur en ligne</h5>
+                        <p>Module socket pour réseau<br>
+                        Synchronisation des états<br>
+                        Lobbies et matchmaking</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-cogs" style="font-size: 2rem; color: var(--neon-pink);"></i>
+                        <h5>Système de personnalisation</h5>
+                        <p>Éditeur de combattant<br>
+                        Couleurs personnalisées<br>
+                        Capacités modifiables</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-trophy" style="font-size: 2rem; color: var(--cyber-orange);"></i>
+                        <h5>Mode tournoi</h5>
+                        <p>Système de classement<br>
+                        Statistiques détaillées<br>
+                        Replay des combats</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Débuggage et Tests -->
+        <section class="section-card" id="debug">
+            <h2 class="section-title">
+                <span class="step-number">10</span>
+                <i class="fas fa-bug"></i> Débuggage et tests
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--laser-red);">
+                        <i class="fas fa-exclamation-circle"></i> Problèmes courants
+                    </h4>
+                    <div class="code-block">
+<pre># PROBLÈME : Le jeu crash au démarrage
+# SOLUTION : Vérifier pygame.init()
+
+# PROBLÈME : Pas de son
+# SOLUTION : pygame.mixer.init() avant utilisation
+
+# PROBLÈME : Images non trouvées  
+# SOLUTION : Vérifier les chemins avec os.path.join()
+
+# PROBLÈME : Framerate instable
+# SOLUTION : Optimiser la boucle, utiliser convert()</pre>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-green);">
+                        <i class="fas fa-check-double"></i> Tests à effectuer
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><strong>Démarrage :</strong> Le jeu se lance sans erreur</li>
+                        <li><strong>Menus :</strong> Navigation fluide entre écrans</li>
+                        <li><strong>Combat :</strong> Tous les contrôles fonctionnent</li>
+                        <li><strong>Audio :</strong> Sons et musique audibles</li>
+                        <li><strong>Sprites :</strong> Images affichées correctement</li>
+                        <li><strong>Plein écran :</strong> Bascule fonctionnelle</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 style="color: var(--electric-blue);">
+                    <i class="fas fa-terminal"></i> Mode debug intégré
+                </h4>
+                <div class="code-block">
+<pre># Activer le mode debug dans le jeu
+self.show_debug = True  # Affiche les informations de debug
+
+# Informations affichées :
+- Position des joueurs (x, y)
+- Vitesses (velocity_x, velocity_y) 
+- État (sol, air, dash, attaque)
+- Cooldowns et énergies
+- Nombre de particules actives</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="hero-section" style="margin-top: 4rem;">
+            <div class="text-center">
+                <h2 class="cyber-title" style="font-size: 3rem;">
+                    🚀 PRÊT POUR LE COMBAT QUANTIQUE ! 🚀
+                </h2>
+                <div class="row justify-content-center mt-4">
+                    <div class="col-lg-8">
+                        <p class="lead" style="font-size: 1.2rem; line-height: 1.8;">
+                            Vous avez maintenant tous les éléments pour créer votre propre jeu de combat futuriste ! <br>
+                            Ce cahier des charges vous guide étape par étape vers la maîtrise de <strong>Python</strong> et <strong>Pygame</strong>.
+                        </p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <i class="fas fa-graduation-cap" style="font-size: 2.5rem; color: var(--neon-green);"></i>
+                                    <h5>Formation complète</h5>
+                                    <p>De débutant à développeur de jeux en quelques semaines</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <i class="fas fa-code" style="font-size: 2.5rem; color: var(--neon-blue);"></i>
+                                    <h5>+ de 2000 lignes</h5>
+                                    <p>Un projet substantiel pour votre portfolio</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--neon-pink);"></i>
+                                    <h5>Extensible</h5>
+                                    <p>Base solide pour vos futurs projets de jeu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist Finale -->
+        <section class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-tasks"></i> Checklist de réalisation
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-green);">
+                        <i class="fas fa-check-circle"></i> Étapes de base
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><input type="checkbox"> Python 3.7.8 installé et fonctionnel</li>
+                        <li><input type="checkbox"> Pygame installé via pip</li>
+                        <li><input type="checkbox"> Dossier projet créé avec structure</li>
+                        <li><input type="checkbox"> Assets téléchargés et placés</li>
+                        <li><input type="checkbox"> Première fenêtre de jeu fonctionnelle</li>
+                        <li><input type="checkbox"> Système audio opérationnel</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 style="color: var(--neon-blue);">
+                        <i class="fas fa-star"></i> Fonctionnalités avancées
+                    </h4>
+                    <ul class="requirement-list">
+                        <li><input type="checkbox"> Classes Fighter complètement implémentées</li>
+                        <li><input type="checkbox"> Système de combat fonctionnel</li>
+                        <li><input type="checkbox"> Effets visuels et particules</li>
+                        <li><input type="checkbox"> Interface et menus navigables</li>
+                        <li><input type="checkbox"> Sprites et animations</li>
+                        <li><input type="checkbox"> Mode plein écran/fenêtre</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-cyber">
+                    <i class="fas fa-play"></i> <a href="GuerrierPlasma/index.html" target="_blank">COMMENCER LE DÉVELOPPEMENT</a>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-5" style="border-top: 2px solid var(--neon-blue); margin-top: 4rem;">
+            <div class="container">
+                <h3 style="color: var(--energy-yellow); font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-code"></i> GUERRIERS PLASMA - PROJET PÉDAGOGIQUE
+                </h3>
+                <p class="mt-3" style="color: var(--electric-blue);">
+                    Cahier des charges complet pour l'apprentissage de Python 3.7.8 et Pygame<br>
+                    <strong>Créé pour les grands débutants</strong> | Formation progressive et structurée
+                </p>
+                <div class="mt-4">
+                    <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+                    <span class="tech-badge"><i class="fas fa-gamepad"></i> Pygame</span>
+                    <span class="tech-badge"><i class="fas fa-palette"></i> 2D Graphics</span>
+                    <span class="tech-badge"><i class="fas fa-volume-up"></i> Audio</span>
+                    <span class="tech-badge"><i class="fas fa-magic"></i> Effets Spéciaux</span>
+                </div>
+                
+                <div class="mt-4" style="border-top: 1px solid var(--neon-purple); padding-top: 2rem;">
+                    <p style="color: var(--neon-green); font-size: 1.1rem;">
+                        <i class="fas fa-lightbulb"></i> 
+                        <strong>Conseil Final :</strong> Commencez petit, testez souvent, et n'hésitez pas à expérimenter avec les effets visuels !
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <div class="scroll-to-top" id="scrollToTop">
+       <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Scripts Bootstrap et animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="js/script.js"></script>
+        
+    
+</body>
+</html>
